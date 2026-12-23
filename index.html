@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bé Heo Học Hán Ngữ 1 – Tiếng Trung Sơ Cấp (Bài 1–15)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f4f9f4',
+              100: '#eaf3ea',
+              200: '#d0e4d1',
+              300: '#b7d4b9',
+              400: '#98c49c',
+              500: '#6fa676',
+              600: '#5f8f65',
+              700: '#537d58',
+              800: '#476b4c',
+              900: '#355139',
+            },
+            sage: {
+              bg: '#162018',
+              card: '#1f2d22',
+              accent: '#8fb894',
+            }
+          },
+          fontFamily: {
+            sans: ['"Times New Roman"', 'Times', 'serif'],
+            cn: ['"Noto Sans SC"', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Google Fonts: Noto Sans SC (chuẩn đề thi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    body { font-family: "Times New Roman", Times, serif; }
+    /* Tùy chỉnh thanh cuộn mượt mà */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #b7d4b9; border-radius: 999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #39593d; }
+
+    /* Hiệu ứng lật thẻ 3D cho Flashcard */
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    /* Animation chú mèo nhẹ nhàng */
+    @keyframes floatCat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .cat-float { animation: floatCat 3.2s ease-in-out infinite; }
+
+    /* Ẩn thanh cuộn cho tab ngang trên mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-brand-50 text-slate-800 dark:bg-[#162018] dark:text-slate-100 min-h-screen transition-colors duration-300">
+
+  <!-- ===================== THANH ĐIỀU KHIỂN TRÊN CÙNG (STICKY TOP BAR) ===================== -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-[#1f2d22]/90 backdrop-blur-md border-b border-brand-200 dark:border-brand-800/60 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+
+        <!-- Logo + Tiến độ nhỏ -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-200 to-brand-500 flex items-center justify-center text-white font-bold shadow-md shadow-brand-500/20 shrink-0">
+            <span class="font-cn text-lg">猪</span>
+          </div>
+          <div>
+            <div class="font-extrabold text-sm sm:text-base text-brand-800 dark:text-[#8fb894] leading-tight">Bé Heo Hán Ngữ 1</div>
+            <div class="flex items-center gap-2 mt-0.5">
+              <div class="w-20 sm:w-28 h-1.5 bg-brand-200 dark:bg-[#162018] rounded-full overflow-hidden">
+                <div id="topProgressBar" class="h-full bg-brand-600 dark:bg-[#8fb894] rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <span id="topProgressText" class="text-[11px] font-semibold text-slate-500 dark:text-slate-300 whitespace-nowrap">0/0 (0%)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nút chuyển đổi chế độ hiển thị (3 chế độ) -->
+        <div class="flex items-center bg-brand-100/80 dark:bg-slate-800 p-1 rounded-xl border border-brand-200 dark:border-slate-700 order-3 w-full sm:w-auto sm:order-2 justify-center" role="group" aria-label="Chế độ hiển thị">
+          <button onclick="setDisplayMode('han')" data-mode="han" class="display-mode-btn flex-1 sm:flex-none px-2.5 py-1 text-xs font-semibold rounded-lg transition-all whitespace-nowrap">Chỉ chữ Hán</button>
+          <button onclick="setDisplayMode('pinyin')" data-mode="pinyin" class="display-mode-btn flex-1 sm:flex-none px-2.5 py-1 text-xs font-semibold rounded-lg transition-all whitespace-nowrap">Hán + Pinyin</button>
+          <button onclick="setDisplayMode('full')" data-mode="full" class="display-mode-btn flex-1 sm:flex-none px-2.5 py-1 text-xs font-semibold rounded-lg transition-all whitespace-nowrap">Đầy đủ nghĩa</button>
+        </div>
+
+        <!-- Công cụ phải: Search, Pomodoro, Audio, Dark Mode -->
+        <div class="flex items-center gap-1.5 sm:gap-2 order-2 sm:order-3">
+          <!-- Tìm nhanh (Ctrl+K) -->
+          <button onclick="openSearchModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-brand-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-medium border border-slate-200 dark:border-slate-700 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+            <span class="hidden md:inline">Tìm nhanh</span>
+            <kbd class="hidden md:inline px-1.5 py-0.5 text-[10px] bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-600">Ctrl+K</kbd>
+          </button>
+
+          <!-- Pomodoro Button -->
+          <div class="relative">
+            <button onclick="togglePomodoroPopup()" id="pomodoroToggleBtn" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-brand-100 hover:bg-brand-200 dark:bg-brand-900/50 dark:hover:bg-brand-900 text-brand-700 dark:text-brand-300 text-xs font-bold border border-brand-200 dark:border-brand-800 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
+              <span id="pomodoroDisplay" class="tabular-nums">25:00</span>
+            </button>
+            <!-- Popup Pomodoro -->
+            <div id="pomodoroPopup" class="hidden absolute right-0 mt-2 w-60 p-4 rounded-2xl bg-white dark:bg-slate-900 shadow-xl border border-brand-200 dark:border-slate-700 z-50">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-brand-700 dark:text-brand-300 uppercase tracking-wide">Tập trung 25 phút</span>
+                <button onclick="togglePomodoroPopup()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">&times;</button>
+              </div>
+              <div id="pomodoroBigTime" class="text-3xl font-extrabold text-center tabular-nums text-slate-800 dark:text-white my-3">25:00</div>
+              <div class="flex items-center gap-2">
+                <button id="pomoStartBtn" onclick="startPausePomodoro()" class="flex-1 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">Bắt đầu</button>
+                <button onclick="resetPomodoro()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">Đặt lại</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bật/Tắt Âm Thanh -->
+          <button onclick="toggleSound()" id="soundBtn" title="Bật/Tắt âm thanh" class="p-2 rounded-xl bg-slate-100 hover:bg-brand-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-brand-600 dark:text-brand-300 border border-slate-200 dark:border-slate-700 transition">
+            <svg id="soundIconOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+            <svg id="soundIconOff" class="w-4 h-4 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg>
+          </button>
+
+          <!-- Dark Mode -->
+          <button onclick="toggleDarkMode()" id="darkModeBtn" title="Chuyển chế độ sáng/tối" class="p-2 rounded-xl bg-slate-100 hover:bg-brand-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 transition">
+            <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+            <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== NỘI DUNG CHÍNH ===================== -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Banner Chào Mừng + Bé Heo SVG Động Viên (Veiled Vista) -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#d0e4d1] via-[#eaf3ea] to-[#cde5e2] dark:from-[#1f2d22] dark:via-[#26382a] dark:to-[#1f2d22] text-brand-900 dark:text-slate-100 p-4 sm:p-6 shadow-md shadow-brand-500/10 border border-brand-200 dark:border-brand-800/60">
+      <div class="absolute -top-10 -right-10 w-44 h-44 bg-white/40 dark:bg-brand-400/10 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-pink-100/50 dark:bg-brand-500/10 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="relative flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-left space-y-1.5 flex-1">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 dark:bg-[#162018]/60 text-brand-800 dark:text-[#8fb894] text-xs font-semibold border border-brand-200 dark:border-brand-800/60">
+            <span>Giáo trình Hán ngữ 1 (Bài 1–15) & Hán ngữ 2 (Bài 1)</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-brand-900 dark:text-white">Chào mừng bạn đến với Bé Heo Học Tiếng Trung!</h1>
+          <p id="catMessage" class="text-sm sm:text-base text-brand-800 dark:text-slate-200 font-medium">Ủn ỉn! Bắt đầu từ từ vựng đầu tiên nhé, mình luôn ở đây cổ vũ bạn!</p>
+        </div>
+        <!-- Bé Heo SVG dễ thương -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div id="catContainer" class="w-28 h-28 sm:w-32 sm:h-32 cat-float drop-shadow-md"></div>
+          <div class="hidden sm:flex flex-col items-center bg-white/70 dark:bg-[#162018]/60 backdrop-blur-sm rounded-2xl px-4 py-2.5 border border-brand-200 dark:border-brand-800/60">
+            <span class="text-xs text-brand-700 dark:text-[#8fb894] font-medium">Tiến độ thuộc</span>
+            <span id="bannerPercent" class="text-2xl font-extrabold text-brand-800 dark:text-white">0%</span>
+            <span id="bannerStreak" class="text-[11px] text-brand-700 dark:text-[#8fb894] font-semibold">Chuỗi: 1 ngày</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thanh điều hướng 5 Tab học tập -->
+    <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Tabs học tập">
+      <button onclick="switchTab('vocab')" data-tab="vocab" class="tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold whitespace-nowrap transition-all flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Tổng hợp từ vựng
+      </button>
+      <button onclick="switchTab('flashcard')" data-tab="flashcard" class="tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold whitespace-nowrap transition-all flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18"/></svg>
+        Flashcard
+      </button>
+      <button onclick="switchTab('quiz')" data-tab="quiz" class="tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold whitespace-nowrap transition-all flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Trắc nghiệm & Sắp xếp câu
+      </button>
+      <button onclick="switchTab('dialogue')" data-tab="dialogue" class="tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold whitespace-nowrap transition-all flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        Luyện dịch & Hội thoại
+      </button>
+      <button onclick="switchTab('write')" data-tab="write" class="tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold whitespace-nowrap transition-all flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+        Luyện viết & Thống kê
+      </button>
+    </nav>
+
+    <!-- ===================== TAB 1: TỔNG HỢP TỪ VỰNG ===================== -->
+    <section id="tab-vocab" class="tab-panel space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-brand-100 dark:border-slate-800 shadow-sm flex flex-wrap items-center gap-3 justify-between">
+        <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+          <select id="vocabLessonFilter" onchange="renderVocabTable()" class="px-3 py-2 rounded-xl bg-brand-50 dark:bg-slate-800 border border-brand-200 dark:border-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-400">
+            <option value="all">Tất cả bài học (H1 & H2)</option>
+          </select>
+          <select id="vocabStatusFilter" onchange="renderVocabTable()" class="px-3 py-2 rounded-xl bg-brand-50 dark:bg-slate-800 border border-brand-200 dark:border-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-400">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="learned">Đã thuộc</option>
+            <option value="unlearned">Chưa thuộc</option>
+          </select>
+        </div>
+        <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+          Hiển thị: <span id="vocabCountLabel" class="text-brand-600 dark:text-brand-400 font-bold">0</span> từ vựng • Bấm vào từ để xem mẹo nhớ & ghi chú
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-brand-100 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-brand-50/80 dark:bg-slate-800/80 border-b border-brand-100 dark:border-slate-700 text-xs uppercase tracking-wider text-brand-700 dark:text-brand-300 font-bold">
+                <th class="py-3 px-4">Chữ Hán</th>
+                <th class="py-3 px-4">Pinyin</th>
+                <th class="py-3 px-4 hidden md:table-cell">Loại từ</th>
+                <th class="py-3 px-4">Nghĩa tiếng Việt</th>
+                <th class="py-3 px-4 hidden sm:table-cell text-center">Bài</th>
+                <th class="py-3 px-4 text-center">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="vocabTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: FLASHCARD ===================== -->
+    <section id="tab-flashcard" class="tab-panel hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-brand-100 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <select id="fcLessonFilter" onchange="initFlashcards()" class="px-3 py-2 rounded-xl bg-brand-50 dark:bg-slate-800 border border-brand-200 dark:border-slate-700 text-sm font-semibold">
+            <option value="all">Tất cả bài học</option>
+          </select>
+          <select id="fcStatusFilter" onchange="initFlashcards()" class="px-3 py-2 rounded-xl bg-brand-50 dark:bg-slate-800 border border-brand-200 dark:border-slate-700 text-sm font-semibold">
+            <option value="all">Tất cả từ</option>
+            <option value="unlearned">Chỉ từ chưa thuộc</option>
+            <option value="learned">Chỉ từ đã thuộc</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="fcCounter" class="text-sm font-bold text-brand-600 dark:text-brand-400">0 / 0</span>
+          <button onclick="shuffleFlashcards()" class="px-3 py-2 rounded-xl bg-brand-100 hover:bg-brand-200 dark:bg-brand-900/50 dark:hover:bg-brand-900 text-brand-700 dark:text-brand-300 text-xs font-bold transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Xáo trộn
+          </button>
+        </div>
+      </div>
+
+      <!-- Thẻ lật 3D -->
+      <div class="flex flex-col items-center justify-center py-2">
+        <div class="w-full max-w-lg h-72 sm:h-80 perspective-1000 cursor-pointer" onclick="flipFlashcard()">
+          <div id="flashcardInner" class="relative w-full h-full preserve-3d">
+            <!-- Mặt trước -->
+            <div class="absolute inset-0 backface-hidden bg-white dark:bg-slate-900 rounded-3xl border-2 border-brand-200 dark:border-brand-800 shadow-xl shadow-brand-500/10 flex flex-col items-center justify-center p-6 text-center">
+              <span id="fcLessonBadge" class="px-3 py-1 rounded-full bg-brand-100 dark:bg-brand-900/60 text-brand-700 dark:text-brand-300 text-xs font-bold mb-4">Bài 1</span>
+              <div id="fcFrontHan" class="font-cn text-5xl sm:text-6xl font-bold text-slate-900 dark:text-white tracking-wide">你好</div>
+              <div id="fcFrontPinyin" class="text-xl text-brand-600 dark:text-brand-400 font-semibold mt-3">nǐ hǎo</div>
+              <div id="fcFrontMeaning" class="text-base text-slate-600 dark:text-slate-300 font-medium mt-2 hidden">chào bạn</div>
+              <button onclick="event.stopPropagation(); speakCurrentFC();" class="mt-5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-50 hover:bg-brand-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-brand-600 dark:text-brand-300 text-xs font-bold transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"/></svg>
+                Nghe phát âm
+              </button>
+              <span class="absolute bottom-3 text-[11px] text-slate-400">Bấm vào thẻ để lật xem đáp án</span>
+            </div>
+
+            <!-- Mặt sau -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-brand-50 to-white dark:from-slate-800 dark:to-slate-900 rounded-3xl border-2 border-brand-400 dark:border-brand-600 shadow-xl flex flex-col items-center justify-center p-6 text-center">
+              <div id="fcBackHan" class="font-cn text-4xl sm:text-5xl font-bold text-brand-700 dark:text-brand-300">你好</div>
+              <div id="fcBackPinyin" class="text-lg font-bold text-slate-700 dark:text-slate-200 mt-1">nǐ hǎo <span id="fcBackPos" class="text-xs font-medium text-slate-400"></span></div>
+              <div id="fcBackMeaning" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-3">chào bạn</div>
+              <div id="fcBackTip" class="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 bg-white/80 dark:bg-slate-800/80 px-4 py-2 rounded-xl border border-brand-100 dark:border-slate-700 max-w-md">Mẹo nhớ...</div>
+              <button onclick="event.stopPropagation(); speakCurrentFC();" class="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"/></svg>
+                Đọc lại
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nút điều khiển Flashcard -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mt-6 w-full max-w-lg">
+          <button onclick="prevFlashcard()" class="px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-bold transition">← Trước</button>
+          <button onclick="markCurrentFC(false)" class="flex-1 sm:flex-none px-5 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white text-sm font-bold shadow-md shadow-rose-500/20 transition">Chưa thuộc</button>
+          <button onclick="markCurrentFC(true)" class="flex-1 sm:flex-none px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold shadow-md shadow-emerald-500/20 transition">Đã thuộc ✓</button>
+          <button onclick="nextFlashcard()" class="px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-bold transition">Tiếp →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: TRẮC NGHIỆM & SẮP XẾP CÂU ===================== -->
+    <section id="tab-quiz" class="tab-panel hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 rounded-2xl p-4 border border-brand-100 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center gap-2">
+          <button onclick="setQuizSubMode('mcq')" id="quizModeMcq" class="px-4 py-2 rounded-xl text-sm font-bold transition bg-brand-600 text-white">Trắc nghiệm từ vựng</button>
+          <button onclick="setQuizSubMode('order')" id="quizModeOrder" class="px-4 py-2 rounded-xl text-sm font-bold transition bg-brand-50 dark:bg-slate-800 text-brand-700 dark:text-brand-300">Sắp xếp câu</button>
+        </div>
+        <div class="text-xs font-bold text-slate-500 dark:text-slate-400">
+          Tổng câu làm đúng: <span id="quizTotalCorrectLabel" class="text-emerald-600 dark:text-emerald-400">0</span>
+        </div>
+      </div>
+
+      <!-- Chế độ A: Trắc nghiệm -->
+      <div id="quizMcqContainer" class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-brand-100 dark:border-slate-800 shadow-sm max-w-2xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+          <div class="flex items-center gap-2">
+            <select id="quizLessonFilter" class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-slate-800 border border-brand-200 dark:border-slate-700 text-xs font-semibold">
+              <option value="all">Tất cả bài (H1 & H2)</option>
+            </select>
+            <select id="quizLengthSelect" class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-slate-800 border border-brand-200 dark:border-slate-700 text-xs font-semibold">
+              <option value="5">5 câu</option>
+              <option value="10" selected>10 câu</option>
+            </select>
+          </div>
+          <button onclick="startQuiz()" class="px-4 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">Tạo đề mới</button>
+        </div>
+
+        <div id="quizBody" class="space-y-4">
+          <div class="flex justify-between items-center text-xs font-bold text-slate-500">
+            <span id="quizProgress">Câu 1 / 10</span>
+            <span id="quizScore">Điểm: 0</span>
+          </div>
+          <div class="text-center py-4 bg-brand-50/70 dark:bg-slate-800/60 rounded-2xl">
+            <div id="quizQuestionHan" class="font-cn text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white">你好</div>
+            <div id="quizQuestionPinyin" class="text-base text-brand-600 dark:text-brand-400 font-semibold mt-2">nǐ hǎo</div>
+            <button onclick="speakCurrentQuiz()" class="mt-2 inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline">🔊 Nghe</button>
+          </div>
+          <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div id="quizFeedback" class="hidden p-3.5 rounded-xl text-sm font-semibold"></div>
+          <div class="flex justify-end">
+            <button id="quizNextBtn" onclick="nextQuizQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition">Câu tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chế độ B: Sắp xếp câu -->
+      <div id="quizOrderContainer" class="hidden bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-brand-100 dark:border-slate-800 shadow-sm max-w-2xl mx-auto space-y-5">
+        <div class="flex items-center justify-between">
+          <span id="orderProgress" class="text-xs font-bold text-brand-600 dark:text-brand-400">Câu 1 / 8</span>
+          <button onclick="resetCurrentOrder()" class="text-xs font-bold text-slate-500 hover:text-brand-600">Làm lại câu này</button>
+        </div>
+        <div class="p-4 rounded-2xl bg-brand-50/70 dark:bg-slate-800/60 text-center">
+          <div class="text-xs uppercase font-bold text-slate-400 mb-1">Ghép các từ thành câu đúng:</div>
+          <div id="orderMeaningHint" class="text-lg font-extrabold text-slate-800 dark:text-white">Bạn tên là gì?</div>
+        </div>
+
+        <!-- Vùng đã chọn -->
+        <div id="orderSelectedZone" class="min-h-[64px] p-3 rounded-2xl border-2 border-dashed border-brand-300 dark:border-brand-700 flex flex-wrap gap-2 items-center justify-center bg-slate-50/50 dark:bg-slate-800/30"></div>
+
+        <!-- Ngân hàng từ -->
+        <div id="orderWordBank" class="flex flex-wrap gap-2 justify-center"></div>
+
+        <div id="orderFeedback" class="hidden p-3.5 rounded-xl text-sm font-semibold text-center"></div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button onclick="checkOrderAnswer()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition">Kiểm tra đáp án</button>
+          <button onclick="nextOrderQuestion()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-bold transition">Câu tiếp theo →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 4: LUYỆN DỊCH CÂU & HỘI THOẠI ===================== -->
+    <section id="tab-dialogue" class="tab-panel hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-brand-100 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="text-sm font-bold text-brand-700 dark:text-brand-300">Đoạn văn hội thoại & Mẫu câu Hán ngữ 1</div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleDialoguePinyin()" id="dlgPinyinBtn" class="px-3 py-1.5 rounded-xl bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 text-xs font-bold transition">Ẩn/Hiện Pinyin</button>
+          <button onclick="toggleDialogueTrans()" id="dlgTransBtn" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold transition">Ẩn/Hiện Bản dịch</button>
+        </div>
+      </div>
+      <div id="dialogueList" class="grid grid-cols-1 gap-4"></div>
+    </section>
+
+    <!-- ===================== TAB 5: LUYỆN VIẾT CHỮ HÁN & THỐNG KÊ ===================== -->
+    <section id="tab-write" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Khung luyện viết Canvas -->
+      <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-5 border border-brand-100 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-extrabold text-brand-700 dark:text-brand-300">Luyện viết chữ Hán (Ô điền mễ 米字格)</h2>
+          <select id="writeWordSelect" onchange="changeWriteWord()" class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-slate-800 border border-brand-200 dark:border-slate-700 text-sm font-cn font-bold max-w-[200px]"></select>
+        </div>
+
+        <div class="flex flex-col items-center">
+          <div class="relative w-72 h-72 sm:w-80 sm:h-80 rounded-2xl border-2 border-brand-300 dark:border-brand-700 overflow-hidden bg-white shadow-inner touch-none">
+            <canvas id="writeCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+          </div>
+          <div id="writeWordInfo" class="mt-3 text-center">
+            <span class="font-cn text-xl font-bold text-slate-800 dark:text-white">你好</span>
+            <span class="text-sm text-brand-600 dark:text-brand-400 font-semibold ml-2">nǐ hǎo</span>
+            <div class="text-xs text-slate-500">chào bạn</div>
+          </div>
+        </div>
+
+        <!-- Công cụ bút vẽ -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex items-center gap-1.5">
+            <button onclick="setPenColor('#0f172a')" class="w-6 h-6 rounded-full bg-slate-900 border-2 border-white ring-1 ring-slate-300" title="Đen"></button>
+            <button onclick="setPenColor('#0284c7')" class="w-6 h-6 rounded-full bg-brand-600 border-2 border-white ring-1 ring-slate-300" title="Xanh dương"></button>
+            <button onclick="setPenColor('#e11d48')" class="w-6 h-6 rounded-full bg-rose-600 border-2 border-white ring-1 ring-slate-300" title="Đỏ"></button>
+          </div>
+          <input type="range" id="penSizeInput" min="4" max="20" value="10" class="w-24 accent-brand-600" title="Độ dày nét" />
+          <button onclick="undoStroke()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-xs font-bold transition">Hoàn tác</button>
+          <button onclick="clearCanvas()" class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-xs font-bold transition">Xóa bảng</button>
+        </div>
+      </div>
+
+      <!-- Thống kê tiến độ -->
+      <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl p-5 border border-brand-100 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-brand-700 dark:text-brand-300">Thống kê tiến độ</h2>
+          <button onclick="openResetConfirm()" class="text-xs font-bold text-rose-500 hover:underline">Đặt lại tiến độ</button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="p-3 rounded-2xl bg-brand-50 dark:bg-slate-800">
+            <div id="statLearned" class="text-xl font-extrabold text-brand-600 dark:text-brand-400">0</div>
+            <div class="text-[11px] font-semibold text-slate-500">Từ đã thuộc</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-slate-800">
+            <div id="statQuiz" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
+            <div class="text-[11px] font-semibold text-slate-500">Câu đúng</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-amber-50 dark:bg-slate-800">
+            <div id="statStreak" class="text-xl font-extrabold text-amber-500">1</div>
+            <div class="text-[11px] font-semibold text-slate-500">Ngày liên tiếp</div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1" id="lessonProgressList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== MODAL TÌM KIẾM NHANH (CTRL+K) ===================== -->
+  <div id="searchModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-start justify-center pt-16 px-4" onclick="if(event.target===this) closeSearchModal()">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-xl shadow-2xl border border-brand-200 dark:border-slate-700 overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3 border-b border-slate-100 dark:border-slate-800">
+        <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+        <input id="quickSearchInput" oninput="renderQuickSearch()" type="text" placeholder="Tìm chữ Hán, Pinyin hoặc nghĩa tiếng Việt..." class="w-full bg-transparent text-sm font-medium focus:outline-none text-slate-800 dark:text-white" />
+        <button onclick="closeSearchModal()" class="text-xs font-bold text-slate-400 hover:text-slate-600 px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">ESC</button>
+      </div>
+      <div id="quickSearchResults" class="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800"></div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL CHI TIẾT TỪ VỰNG & GHI CHÚ ===================== -->
+  <div id="wordModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeWordModal()">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-md shadow-2xl border border-brand-200 dark:border-slate-700 p-6 space-y-4">
+      <div class="flex justify-between items-start">
+        <span id="modalLesson" class="px-2.5 py-1 rounded-full bg-brand-100 dark:bg-brand-900/60 text-brand-700 dark:text-brand-300 text-xs font-bold">Bài 1</span>
+        <button onclick="closeWordModal()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+      </div>
+      <div class="text-center space-y-1">
+        <div id="modalHan" class="font-cn text-5xl font-bold text-slate-900 dark:text-white">你好</div>
+        <div id="modalPinyin" class="text-lg font-bold text-brand-600 dark:text-brand-400">nǐ hǎo</div>
+        <div id="modalMeaning" class="text-base font-extrabold text-emerald-600 dark:text-emerald-400">chào bạn</div>
+        <button onclick="speakText(currentModalWord.han)" class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 hover:bg-brand-100 dark:bg-slate-800 text-brand-600 dark:text-brand-300 text-xs font-bold transition">🔊 Nghe phát âm</button>
+      </div>
+      <div class="p-3 rounded-2xl bg-brand-50/70 dark:bg-slate-800/70 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+        <div class="font-bold text-brand-700 dark:text-brand-300 mb-1">Mẹo nhớ / Ngữ pháp:</div>
+        <div id="modalTip"></div>
+      </div>
+      <div class="space-y-1.5">
+        <label for="modalNoteInput" class="block text-xs font-bold text-slate-500">Ghi chú cá nhân (tự động lưu):</label>
+        <textarea id="modalNoteInput" rows="3" oninput="saveWordNote()" placeholder="Nhập ví dụ hoặc mẹo nhớ riêng của bạn..." class="w-full p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"></textarea>
+      </div>
+      <div class="flex items-center justify-between pt-2">
+        <button id="modalLearnedBtn" onclick="toggleLearnedFromModal()" class="flex-1 py-2.5 rounded-xl font-bold text-sm transition"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL XÁC NHẬN RESET ===================== -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-sm p-6 text-center space-y-4 shadow-2xl border border-slate-200 dark:border-slate-700">
+      <div class="text-3xl">⚠️</div>
+      <h3 class="text-lg font-extrabold text-slate-800 dark:text-white">Đặt lại toàn bộ tiến độ?</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400">Hành động này sẽ xóa danh sách từ đã thuộc, ghi chú cá nhân và điểm trắc nghiệm đã lưu.</p>
+      <div class="flex gap-2">
+        <button onclick="document.getElementById('resetModal').classList.add('hidden')" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">Hủy</button>
+        <button onclick="confirmResetProgress()" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm">Xóa hết</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    // ================== DỮ LIỆU TỪ VỰNG HÁN NGỮ 1 (BÀI 1 - 15) ==================
+    const LESSON_TITLES = {
+      1: "Bài 1: Chào hỏi",
+      2: "Bài 2: Tên & Làm quen",
+      3: "Bài 3: Quốc tịch & Công việc",
+      4: "Bài 4: Gia đình & Số đếm",
+      5: "Bài 5: Ngày tháng & Kỹ năng",
+      6: "Bài 6: Mua sắm & Phương tiện",
+      7: "Bài 7: Thời gian & Địa điểm",
+      8: "Bài 8: Vị trí & Khả năng",
+      9: "Bài 9: Học tập & Sở thích",
+      10: "Bài 10: Mua sắm & Giá cả",
+      11: "Bài 11: Hành động đang diễn ra",
+      12: "Bài 12: Thời tiết & Sức khỏe",
+      13: "Bài 13: Nhà hàng & Yêu cầu lịch sự",
+      14: "Bài 14: Trải nghiệm & Quá khứ",
+      15: "Bài 15: Du lịch & Lưu trú",
+      "h2-1": "H2 - Bài 1: 她请我们吃了北京烤鸭"
+    };
+
+    const VOCAB = [
+      // Bài 1
+      {id:"1-1",lesson:1,han:"你好",pinyin:"nǐ hǎo",pos:"Cụm từ",meaning:"chào bạn",tip:"你 (bạn) + 好 (tốt). Chào lịch sự với thầy cô dùng 您好."},
+      {id:"1-2",lesson:1,han:"大家",pinyin:"dàjiā",pos:"dt.",meaning:"mọi người",tip:"大 (lớn) + 家 (nhà) = tất cả mọi người."},
+      {id:"1-3",lesson:1,han:"学生",pinyin:"xuésheng",pos:"dt.",meaning:"học sinh",tip:"学 (học) + 生 (sinh). Thêm 们 thành 学生们 (các học sinh)."},
+      {id:"1-4",lesson:1,han:"们",pinyin:"men",pos:"hậu tố",meaning:"hậu tố số nhiều (chỉ người)",tip:"Gắn sau đại từ hoặc danh từ chỉ người: 你们, 老师们, 同学们."},
+      {id:"1-5",lesson:1,han:"老师",pinyin:"lǎoshī",pos:"dt.",meaning:"thầy/cô giáo",tip:"Chào thầy cô: 老师好 (Lǎoshī hǎo)!"},
+      {id:"1-6",lesson:1,han:"您",pinyin:"nín",pos:"đt.",meaning:"ông, bà, ngài (kính trọng)",tip:"Chữ 你 ở trên chữ 心 (tâm) → đặt người đối diện trong tim."},
+      {id:"1-7",lesson:1,han:"谢谢",pinyin:"xièxie",pos:"đgt.",meaning:"cảm ơn",tip:"Âm thứ hai đọc thanh nhẹ: xièxie."},
+      {id:"1-8",lesson:1,han:"不客气",pinyin:"bú kèqi",pos:"Cụm từ",meaning:"không có chi, đừng khách sáo",tip:"Biến điệu của 不: trước thanh 4 (kè) đổi thành bú."},
+      {id:"1-9",lesson:1,han:"同学",pinyin:"tóngxué",pos:"dt.",meaning:"bạn cùng lớp",tip:"同 (cùng) + 学 (học)."},
+      {id:"1-10",lesson:1,han:"再见",pinyin:"zàijiàn",pos:"đgt.",meaning:"tạm biệt",tip:"再 (lại) + 见 (gặp) = hẹn gặp lại."},
+      // Bài 2
+      {id:"2-1",lesson:2,han:"请问",pinyin:"qǐngwèn",pos:"đgt.",meaning:"xin hỏi, cho hỏi",tip:"Dùng mở đầu câu hỏi một cách lịch sự."},
+      {id:"2-2",lesson:2,han:"叫",pinyin:"jiào",pos:"đgt.",meaning:"gọi, tên là",tip:"Cấu trúc: 你叫什么名字？ (Bạn tên là gì?)"},
+      {id:"2-3",lesson:2,han:"什么",pinyin:"shénme",pos:"đt.",meaning:"gì, cái gì",tip:"Đứng ở vị trí tân ngữ: 你喝什么茶？"},
+      {id:"2-4",lesson:2,han:"名字",pinyin:"míngzi",pos:"dt.",meaning:"tên",tip:"Âm thứ hai đọc thanh nhẹ."},
+      {id:"2-5",lesson:2,han:"我",pinyin:"wǒ",pos:"đt.",meaning:"tôi, mình",tip:"Đại từ ngôi thứ nhất số ít."},
+      {id:"2-6",lesson:2,han:"是",pinyin:"shì",pos:"đgt.",meaning:"là, phải",tip:"Phủ định 不是 đọc là bú shì (biến điệu)."},
+      {id:"2-7",lesson:2,han:"对不起",pinyin:"duìbuqǐ",pos:"đgt.",meaning:"xin lỗi",tip:"Đáp lại lời xin lỗi bằng 没关系 (méi guānxi)."},
+      {id:"2-8",lesson:2,han:"没关系",pinyin:"méi guānxi",pos:"Cụm từ",meaning:"không sao đâu",tip:"Cụm dùng độc lập đáp lại 对不起."},
+      {id:"2-9",lesson:2,han:"很",pinyin:"hěn",pos:"phó.",meaning:"rất",tip:"Cấu trúc: Chủ ngữ + 很 + tính từ."},
+      {id:"2-10",lesson:2,han:"高兴",pinyin:"gāoxìng",pos:"tt.",meaning:"vui vẻ, phấn khởi",tip:"很高兴认识你 (Rất vui được quen biết bạn)."},
+      {id:"2-11",lesson:2,han:"认识",pinyin:"rènshi",pos:"đgt.",meaning:"quen biết, nhận ra",tip:"Phân biệt với 知道 (biết thông tin) và 会 (kỹ năng)."},
+      {id:"2-12",lesson:2,han:"也",pinyin:"yě",pos:"phó.",meaning:"cũng",tip:"Luôn đứng ngay trước động từ hoặc tính từ."},
+      // Bài 3
+      {id:"3-1",lesson:3,han:"人",pinyin:"rén",pos:"dt.",meaning:"người",tip:"中国人 (người Trung Quốc)."},
+      {id:"3-2",lesson:3,han:"的",pinyin:"de",pos:"trợ.",meaning:"của (trợ từ kết cấu)",tip:"Định ngữ + 的 + Trung tâm ngữ: 她的老师."},
+      {id:"3-3",lesson:3,han:"中国",pinyin:"Zhōngguó",pos:"dt.",meaning:"Trung Quốc",tip:"中 (giữa/trung tâm) + 国 (quốc gia)."},
+      {id:"3-4",lesson:3,han:"法国",pinyin:"Fǎguó",pos:"dt.",meaning:"Pháp",tip:"Quốc gia Pháp."},
+      {id:"3-5",lesson:3,han:"中文",pinyin:"Zhōngwén",pos:"dt.",meaning:"tiếng Trung",tip:"Nhấn mạnh văn ngữ, chữ viết, văn hóa."},
+      {id:"3-6",lesson:3,han:"这",pinyin:"zhè",pos:"đt.",meaning:"này, đây",tip:"这 + lượng từ + danh từ: 这个学生."},
+      {id:"3-7",lesson:3,han:"谁",pinyin:"shéi",pos:"đt.",meaning:"ai",tip:"Cũng có thể đọc là shuí."},
+      {id:"3-8",lesson:3,han:"女朋友",pinyin:"nǚ péngyou",pos:"dt.",meaning:"bạn gái",tip:"女 (nữ) + 朋友 (bạn bè)."},
+      {id:"3-9",lesson:3,han:"哪",pinyin:"nǎ",pos:"đt.",meaning:"nào",tip:"你是哪国人？ (Bạn là người nước nào?)"},
+      {id:"3-10",lesson:3,han:"她",pinyin:"tā",pos:"đt.",meaning:"cô ấy, chị ấy",tip:"Bộ nữ 女 bên trái chỉ phái nữ."},
+      {id:"3-11",lesson:3,han:"泰国",pinyin:"Tàiguó",pos:"dt.",meaning:"Thái Lan",tip:"Quốc gia Thái Lan."},
+      {id:"3-12",lesson:3,han:"工作",pinyin:"gōngzuò",pos:"đgt./dt.",meaning:"làm việc / công việc",tip:"Vừa là động từ vừa là danh từ."},
+      {id:"3-13",lesson:3,han:"忙",pinyin:"máng",pos:"tt.",meaning:"bận, bận rộn",tip:"Bộ tâm đứng + 亡 (mất tâm trí → bận)."},
+      {id:"3-14",lesson:3,han:"吗",pinyin:"ma",pos:"trợ.",meaning:"phải không? (cuối câu hỏi)",tip:"Câu kể + 吗? tạo thành câu hỏi có/không."},
+      {id:"3-15",lesson:3,han:"对",pinyin:"duì",pos:"tt.",meaning:"đúng",tip:"Phủ định 不对 (bú duì)."},
+      {id:"3-16",lesson:3,han:"想",pinyin:"xiǎng",pos:"đgt./đtnn.",meaning:"nhớ / muốn",tip:"我想你 (nhớ bạn); 我想去中国 (muốn đi Trung Quốc)."},
+      {id:"3-17",lesson:3,han:"有",pinyin:"yǒu",pos:"đgt.",meaning:"có",tip:"Phủ định của 有 luôn là 没有 (méiyǒu)."},
+      // Bài 4
+      {id:"4-1",lesson:4,han:"多少",pinyin:"duōshao",pos:"đt.",meaning:"bao nhiêu",tip:"Thường dùng hỏi số lượng ước chừng >10, lược được lượng từ."},
+      {id:"4-2",lesson:4,han:"个",pinyin:"gè",pos:"lượng.",meaning:"lượng từ chung",tip:"Không biết dùng lượng từ nào thì dùng 个."},
+      {id:"4-3",lesson:4,han:"百",pinyin:"bǎi",pos:"số",meaning:"trăm",tip:"200 nói 二百 hoặc 两百 đều đúng."},
+      {id:"4-4",lesson:4,han:"千",pinyin:"qiān",pos:"số",meaning:"nghìn",tip:"2000 bắt buộc nói 两千 (liǎng qiān)."},
+      {id:"4-5",lesson:4,han:"万",pinyin:"wàn",pos:"số",meaning:"vạn (mười nghìn)",tip:"20.000 nói 两万."},
+      {id:"4-6",lesson:4,han:"两",pinyin:"liǎng",pos:"số",meaning:"hai (đếm số lượng)",tip:"Dùng trước lượng từ, 千, 万: 两个人."},
+      {id:"4-7",lesson:4,han:"零",pinyin:"líng",pos:"số",meaning:"số 0, không",tip:"2002 đọc 两千零二 (chỉ đọc một chữ 零)."},
+      {id:"4-8",lesson:4,han:"妈妈",pinyin:"māma",pos:"dt.",meaning:"mẹ",tip:"Từ gia đình láy âm thứ hai thanh nhẹ."},
+      {id:"4-9",lesson:4,han:"爸爸",pinyin:"bàba",pos:"dt.",meaning:"bố, ba",tip:"我爸爸今年五十岁。"},
+      {id:"4-10",lesson:4,han:"哥哥",pinyin:"gēge",pos:"dt.",meaning:"anh trai",tip:"Thành viên nam lớn hơn trong nhà."},
+      {id:"4-11",lesson:4,han:"妹妹",pinyin:"mèimei",pos:"dt.",meaning:"em gái",tip:"Thành viên nữ nhỏ hơn."},
+      {id:"4-12",lesson:4,han:"几",pinyin:"jǐ",pos:"đt.",meaning:"mấy",tip:"Số lượng <10, bắt buộc có lượng từ: 几口人？"},
+      {id:"4-13",lesson:4,han:"口",pinyin:"kǒu",pos:"lượng.",meaning:"lượng từ người trong gia đình",tip:"我家有四口人 (Nhà tôi có 4 người)."},
+      {id:"4-14",lesson:4,han:"呢",pinyin:"ne",pos:"trợ.",meaning:"thì sao?",tip:"Hỏi vắn tắt lại vế trước: 你呢？"},
+      {id:"4-15",lesson:4,han:"和",pinyin:"hé",pos:"liên.",meaning:"và, cùng, với",tip:"Nối hai danh từ/đại từ ngang hàng: 我和你."},
+      {id:"4-16",lesson:4,han:"儿子",pinyin:"érzi",pos:"dt.",meaning:"con trai",tip:"子 đọc thanh nhẹ."},
+      {id:"4-17",lesson:4,han:"女儿",pinyin:"nǚ'ér",pos:"dt.",meaning:"con gái",tip:"Chú ý dấu nháy phân tách âm tiết trong pinyin."},
+      {id:"4-18",lesson:4,han:"孩子",pinyin:"háizi",pos:"dt.",meaning:"con, trẻ em",tip:"我有两个孩子."},
+      {id:"4-19",lesson:4,han:"岁",pinyin:"suì",pos:"lượng.",meaning:"tuổi",tip:"Hỏi tuổi trẻ em: 几岁？"},
+      {id:"4-20",lesson:4,han:"今年",pinyin:"jīnnián",pos:"dt.",meaning:"năm nay",tip:"今年 (năm nay), 去年 (năm ngoái), 明年 (năm sau)."},
+      {id:"4-21",lesson:4,han:"多大",pinyin:"duō dà",pos:"đt.",meaning:"bao nhiêu tuổi",tip:"Dùng hỏi tuổi người lớn hoặc >10 tuổi."},
+      // Bài 5
+      {id:"5-1",lesson:5,han:"今天",pinyin:"jīntiān",pos:"dt.",meaning:"hôm nay",tip:"Trạng ngữ thời gian đứng đầu câu hoặc sau chủ ngữ."},
+      {id:"5-2",lesson:5,han:"月",pinyin:"yuè",pos:"dt.",meaning:"tháng",tip:"Thứ tự: Năm → Tháng → Ngày → Thứ."},
+      {id:"5-3",lesson:5
